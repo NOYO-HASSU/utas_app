@@ -115,7 +115,7 @@ class _ConsultationReplyScreenState extends State<ConsultationReplyScreen> {
                   _reply.clear();
                 }
               },
-              background: AppColors.blue,
+              background: AppColors.darkBlue,
               leadingIcon: Icons.send_rounded,
             ),
             const SizedBox(height: 10),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../core/constants/app_colors.dart';
 
 class BottomNav extends StatelessWidget {
@@ -16,68 +15,78 @@ class BottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (home, forms, consultingBank) = labels;
-
-    return Container(
-      margin: const EdgeInsets.fromLTRB(14, 0, 14, 10),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
-        gradient: const LinearGradient(
-          colors: [Color(0xFFF7F9FC), Color(0xFFFFFFFF)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+    return SafeArea(
+      top: false,
+      left: false,
+      right: false,
+      child: Container(
+        height: 72,
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.zero,
+          border: Border.all(color: AppColors.white),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x0F000000),
+              blurRadius: 10,
+              offset: Offset(0, -2),
+            ),
+          ],
         ),
-        border: Border.all(color: AppColors.border),
-        boxShadow: const [
-          BoxShadow(
-            color: AppColors.shadow,
-            blurRadius: 18,
-            offset: Offset(0, 10),
+        child: Theme(
+          data: Theme.of(context).copyWith(
+            navigationBarTheme: const NavigationBarThemeData(
+              backgroundColor: Colors.transparent,
+              indicatorColor: Colors.transparent,
+              elevation: 0,
+              labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
+            ),
           ),
-        ],
-      ),
-      child: NavigationBar(
-        height: 56, // ~30% smaller than default (~80)
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        selectedIndex: currentIndex,
-        onDestinationSelected: onChanged,
-        // No background highlight for selected destination
-        indicatorColor: Colors.transparent,
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.grid_view_rounded, color: Color(0xFF9AA7BD)),
-            selectedIcon: const Icon(
-              Icons.grid_view_rounded,
-              color: AppColors.orange,
-            ),
-            label: home,
+          child: NavigationBar(
+            height: 56,
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            selectedIndex: currentIndex,
+            onDestinationSelected: onChanged,
+            indicatorColor: Colors.transparent,
+            labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
+            destinations: [
+              NavigationDestination(
+                icon: const Icon(
+                  Icons.grid_view_rounded,
+                  color: Color(0xFF9AA7BD),
+                ),
+                selectedIcon: const Icon(
+                  Icons.grid_view_rounded,
+                  color: AppColors.orange,
+                ),
+                label: '',
+              ),
+              NavigationDestination(
+                icon: const Icon(
+                  Icons.account_balance,
+                  color: Color(0xFF9AA7BD),
+                ),
+                selectedIcon: const Icon(
+                  Icons.account_balance_outlined,
+                  color: AppColors.orange,
+                ),
+                label: '',
+              ),
+              NavigationDestination(
+                icon: const Icon(
+                  Icons.settings_outlined,
+                  color: Color(0xFF9AA7BD),
+                ),
+                selectedIcon: const Icon(
+                  Icons.settings,
+                  color: AppColors.orange,
+                ),
+                label: '',
+              ),
+            ],
           ),
-          NavigationDestination(
-            icon: const Icon(
-              Icons.description_outlined,
-              color: Color(0xFF9AA7BD),
-            ),
-            selectedIcon: const Icon(
-              Icons.description_outlined,
-              color: AppColors.orange,
-            ),
-            label: forms,
-          ),
-          NavigationDestination(
-            icon: const Icon(
-              Icons.account_balance_outlined,
-              color: Color(0xFF9AA7BD),
-            ),
-            selectedIcon: const Icon(
-              Icons.account_balance_outlined,
-              color: AppColors.orange,
-            ),
-            label: consultingBank,
-          ),
-        ],
+        ),
       ),
     );
   }

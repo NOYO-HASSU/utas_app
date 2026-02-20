@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/constants/app_colors.dart';
+import '../core/constants/app_sizes.dart';
 
 enum SnackbarType { success, error, warning, info }
 
@@ -88,7 +89,7 @@ class _CustomSnackbarWidgetState extends State<_CustomSnackbarWidget>
       case SnackbarType.warning:
         return AppColors.orange;
       case SnackbarType.info:
-        return AppColors.blue;
+        return AppColors.darkBlue;
     }
   }
 
@@ -128,7 +129,7 @@ class _CustomSnackbarWidgetState extends State<_CustomSnackbarWidget>
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppSizes.radiusLg),
                 boxShadow: [
                   BoxShadow(
                     color: _backgroundColor.withValues(alpha: 0.4),
@@ -144,7 +145,7 @@ class _CustomSnackbarWidgetState extends State<_CustomSnackbarWidget>
                     height: 36,
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.25),
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(AppSizes.radiusSm),
                     ),
                     child: Icon(_icon, color: Colors.white, size: 20),
                   ),
@@ -169,7 +170,7 @@ class _CustomSnackbarWidgetState extends State<_CustomSnackbarWidget>
                       padding: const EdgeInsets.all(4),
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(6),
+                        borderRadius: BorderRadius.circular(AppSizes.radiusXs),
                       ),
                       child: const Icon(
                         Icons.close_rounded,

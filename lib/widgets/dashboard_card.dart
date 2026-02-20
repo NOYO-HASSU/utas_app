@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/constants/app_colors.dart';
+import '../core/constants/app_sizes.dart';
 
 class DashboardCard extends StatelessWidget {
   final Color iconBg;
@@ -10,6 +11,7 @@ class DashboardCard extends StatelessWidget {
   final String primaryLabel;
   final VoidCallback onPrimaryTap;
   final bool primaryOutlined;
+  final Color? primaryColor;
   final String? badgeText;
 
   const DashboardCard({
@@ -22,6 +24,7 @@ class DashboardCard extends StatelessWidget {
     required this.primaryLabel,
     required this.onPrimaryTap,
     this.primaryOutlined = false,
+    this.primaryColor,
     this.badgeText,
   });
 
@@ -30,9 +33,9 @@ class DashboardCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.border),
+        color: AppColors.white.withAlpha(100),
+        borderRadius: BorderRadius.circular(AppSizes.radius2xl),
+        border: Border.all(color: Colors.orange),
         boxShadow: const [
           BoxShadow(
             color: AppColors.shadow,
@@ -62,9 +65,9 @@ class DashboardCard extends StatelessWidget {
                 height: 48,
                 decoration: BoxDecoration(
                   color: iconBg,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(AppSizes.radiusLg),
                 ),
-                child: Icon(icon, color: AppColors.blue),
+                child: Icon(icon, color: AppColors.darkBlue),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -73,7 +76,7 @@ class DashboardCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w900,
-                    color: AppColors.textPrimary,
+                    color: AppColors.darkBlue,
                   ),
                 ),
               ),
@@ -85,7 +88,7 @@ class DashboardCard extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFFFF1E6),
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(AppSizes.radiusPill),
                   ),
                   child: Text(
                     badgeText!,
@@ -118,13 +121,13 @@ class DashboardCard extends StatelessWidget {
                     style: OutlinedButton.styleFrom(
                       side: const BorderSide(color: AppColors.border),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppSizes.radiusLg),
                       ),
                     ),
                     child: Text(
                       primaryLabel,
                       style: const TextStyle(
-                        color: AppColors.textPrimary,
+                        color: AppColors.darkBlue,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 1.0,
                       ),
@@ -133,10 +136,10 @@ class DashboardCard extends StatelessWidget {
                 : ElevatedButton(
                     onPressed: onPrimaryTap,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.blue,
+                      backgroundColor: primaryColor ?? AppColors.darkBlue,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppSizes.radiusLg),
                       ),
                     ),
                     child: Row(

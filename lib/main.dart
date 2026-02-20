@@ -8,13 +8,6 @@ import 'core/utils/app_localizations.dart';
 import 'providers/app_state_provider.dart';
 import 'providers/consultation_provider.dart';
 import 'providers/notification_provider.dart';
-import 'screens/splash/splash_screen.dart';
-import 'screens/onboarding/onboarding_screen.dart';
-import 'screens/dashboard/dashboard_screen.dart';
-import 'screens/consultation/consultation_request_screen.dart';
-import 'screens/response/consultation_reply_screen.dart';
-import 'screens/guides/guides_screen.dart';
-import 'screens/consulting_bank/consulting_bank_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -47,18 +40,26 @@ class UOApp extends StatelessWidget {
               GlobalWidgetsLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate,
             ],
+            // builder: (context, child) {
+            //   return DecoratedBox(
+            //     decoration: const BoxDecoration(
+            //       gradient: LinearGradient(
+            //         begin: Alignment.centerLeft,
+            //         end: Alignment.centerRight,
+            //         colors: [
+            //           Color(0xFFF1B07A),
+            //           Color(0xFFF6F1EC),
+            //           Color(0xFFD7E6F1),
+            //           Color(0xFF6C82B6),
+            //         ],
+            //         stops: [0.0, 0.42, 0.7, 1.0],
+            //       ),
+            //     ),
+            //     child: SizedBox.expand(child: child ?? const SizedBox.shrink()),
+            //   );
+            // },
             initialRoute: AppRoutes.splash,
-            routes: {
-              AppRoutes.splash: (_) => const SplashScreen(),
-              AppRoutes.onboarding: (_) => const OnboardingScreen(),
-              AppRoutes.dashboard: (_) => const DashboardScreen(),
-              AppRoutes.consultationRequest: (_) =>
-                  const ConsultationRequestScreen(),
-              AppRoutes.consultationReply: (_) =>
-                  const ConsultationReplyScreen(),
-              AppRoutes.guides: (_) => const GuidesScreen(),
-              AppRoutes.consultingBank: (_) => const ConsultingBankScreen(),
-            },
+            onGenerateRoute: AppRoutes.onGenerateRoute,
           );
         },
       ),

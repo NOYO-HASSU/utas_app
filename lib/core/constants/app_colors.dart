@@ -1,15 +1,16 @@
-
 import 'package:flutter/material.dart';
 
 class AppColors {
   AppColors._();
 
-  // extracted from your logo
-  static const Color orange = Color(0xFFF08020);
-  static const Color blue = Color(0xFF3050A0);
-  static const Color darkBlue = Color(0xFF203080);
+  static const Color orange = Color(0xFFF7931E);
+  static const Color darkBlue = Color(0xFF2E3192);
 
   static const Color background = Color(0xFFFFFFFF);
+  static final Color transparent = Colors.transparent;
+  static const Color white = Color(0xFFFFFFFF);
+  static const Color black = Color.fromARGB(255, 0, 0, 0);
+
   static const Color textPrimary = Color(0xFF0F172A);
   static const Color textSecondary = Color(0xFF64748B);
 

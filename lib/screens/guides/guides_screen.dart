@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:utas_app/widgets/gradient_scaffold.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_routes.dart';
 import '../../core/utils/app_localizations.dart';
@@ -75,7 +76,7 @@ class GuidesScreen extends StatelessWidget {
     }
 
     // standalone screen (optional for later)
-    return Scaffold(
+    return GradientScaffold(
       appBar: AppBar(
         title: Text(
           t.t('guides_announcements'),

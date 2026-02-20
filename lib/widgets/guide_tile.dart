@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/constants/app_colors.dart';
+import '../core/constants/app_sizes.dart';
 
 class GuideTile extends StatelessWidget {
   final String title;
@@ -19,12 +20,12 @@ class GuideTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(AppSizes.radiusXl),
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppSizes.radiusXl),
           border: Border.all(color: AppColors.border),
         ),
         child: Column(
@@ -35,9 +36,9 @@ class GuideTile extends StatelessWidget {
               height: 44,
               decoration: BoxDecoration(
                 color: const Color(0xFFF4F7FF),
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(AppSizes.radiusMd),
               ),
-              child: Icon(icon, color: AppColors.blue),
+              child: Icon(icon, color: AppColors.darkBlue),
             ),
             const SizedBox(height: 12),
             Text(

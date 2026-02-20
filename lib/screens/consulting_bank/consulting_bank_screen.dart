@@ -105,187 +105,11 @@ class _ConsultingBankScreenState extends State<ConsultingBankScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: Colors.white,
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios,
-            color: AppColors.textPrimary,
-            size: 20,
-          ),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: const Text(
-          'Consulting Bank',
-          style: TextStyle(
-            color: AppColors.textPrimary,
-            fontWeight: FontWeight.w900,
-            fontSize: 18,
-          ),
-        ),
-        centerTitle: true,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.info_outline, color: AppColors.blue),
-            onPressed: () {
-              showDialog(
-                context: context,
-                builder: (context) => Dialog(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  child: Container(
-                    padding: const EdgeInsets.all(24),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(24),
-                      gradient: LinearGradient(
-                        colors: [
-                          Colors.white,
-                          AppColors.blue.withValues(alpha: 0.05),
-                        ],
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                      ),
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        // Icon
-                        Container(
-                          width: 64,
-                          height: 64,
-                          decoration: BoxDecoration(
-                            color: AppColors.blue.withValues(alpha: 0.1),
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.account_balance_outlined,
-                            size: 32,
-                            color: AppColors.blue,
-                          ),
-                        ),
-                        const SizedBox(height: 20),
-
-                        // Title
-                        const Text(
-                          'About Consulting Bank',
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w900,
-                            color: AppColors.textPrimary,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 12),
-
-                        // Content
-                        const Text(
-                          'The Consulting Bank is an archive of all consultation documents, guidelines, and resources. Download and search for the documents you need.',
-                          style: TextStyle(
-                            color: AppColors.textSecondary,
-                            fontSize: 14,
-                            height: 1.5,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 24),
-
-                        // Features
-                        Container(
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(
-                              color: AppColors.border.withValues(alpha: 0.5),
-                            ),
-                          ),
-                          child: Column(
-                            children: [
-                              _InfoItem(
-                                icon: Icons.search,
-                                text: 'Search through documents',
-                              ),
-                              const SizedBox(height: 10),
-                              _InfoItem(
-                                icon: Icons.filter_list,
-                                text: 'Filter by category',
-                              ),
-                              const SizedBox(height: 10),
-                              _InfoItem(
-                                icon: Icons.download,
-                                text: 'Download files instantly',
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 24),
-
-                        // Button
-                        SizedBox(
-                          width: double.infinity,
-                          child: ElevatedButton(
-                            onPressed: () => Navigator.pop(context),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.blue,
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(vertical: 14),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              elevation: 0,
-                            ),
-                            child: const Text(
-                              'Got it!',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w700,
-                                fontSize: 15,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-        ],
-      ),
+      backgroundColor: const Color(0xFFF6F8FC),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Header Info Section
-            Container(
-              padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    AppColors.blue.withValues(alpha: 0.08),
-                    Colors.transparent,
-                  ],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${filteredFiles.length} files available',
-                    style: const TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
             // Search Bar
             Padding(
               padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
@@ -319,12 +143,12 @@ class _ConsultingBankScreenState extends State<ConsultingBankScreen> {
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
                     borderSide: const BorderSide(
-                      color: AppColors.blue,
+                      color: AppColors.darkBlue,
                       width: 2,
                     ),
                   ),
                   filled: true,
-                  fillColor: Colors.white,
+                  fillColor: AppColors.white.withAlpha(100),
                   contentPadding: const EdgeInsets.symmetric(vertical: 14),
                 ),
               ),
@@ -346,16 +170,18 @@ class _ConsultingBankScreenState extends State<ConsultingBankScreen> {
                       label: Text(category),
                       selected: isSelected,
                       onSelected: (_) => _onCategoryChanged(category),
-                      backgroundColor: Colors.white,
-                      selectedColor: AppColors.blue.withValues(alpha: 0.15),
+                      backgroundColor: AppColors.white.withAlpha(100),
+                      selectedColor: AppColors.darkBlue.withValues(alpha: 0.15),
                       side: BorderSide(
-                        color: isSelected ? AppColors.blue : AppColors.border,
+                        color: isSelected
+                            ? AppColors.darkBlue
+                            : AppColors.border,
                         width: isSelected ? 2 : 1,
                       ),
                       labelStyle: TextStyle(
                         fontWeight: FontWeight.w600,
                         color: isSelected
-                            ? AppColors.blue
+                            ? AppColors.darkBlue
                             : AppColors.textPrimary,
                       ),
                     ),
@@ -419,7 +245,7 @@ class _FileCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white.withAlpha(100),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
       ),
@@ -430,10 +256,10 @@ class _FileCard extends StatelessWidget {
             width: 50,
             height: 50,
             decoration: BoxDecoration(
-              color: const Color(0xFFF4F7FF),
+              color: AppColors.white.withAlpha(100),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(file.icon, color: AppColors.blue, size: 28),
+            child: Icon(file.icon, color: AppColors.darkBlue, size: 28),
           ),
           const SizedBox(width: 14),
 
@@ -461,7 +287,7 @@ class _FileCard extends StatelessWidget {
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.blue.withValues(alpha: 0.1),
+                        color: AppColors.darkBlue.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
@@ -469,7 +295,7 @@ class _FileCard extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.blue,
+                          color: AppColors.darkBlue,
                         ),
                       ),
                     ),
@@ -497,7 +323,7 @@ class _FileCard extends StatelessWidget {
 
           // Download Button
           Material(
-            color: Colors.transparent,
+            color: Colors.white,
             child: InkWell(
               onTap: () {
                 CustomSnackbar.show(
@@ -511,7 +337,7 @@ class _FileCard extends StatelessWidget {
                 padding: const EdgeInsets.all(8),
                 child: Icon(
                   Icons.download_outlined,
-                  color: AppColors.blue,
+                  color: AppColors.darkBlue,
                   size: 24,
                 ),
               ),
@@ -539,36 +365,36 @@ class FileItem {
   });
 }
 
-class _InfoItem extends StatelessWidget {
-  final IconData icon;
-  final String text;
+// class _InfoItem extends StatelessWidget {
+//   final IconData icon;
+//   final String text;
 
-  const _InfoItem({required this.icon, required this.text});
+//   const _InfoItem({required this.icon, required this.text});
 
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(6),
-          decoration: BoxDecoration(
-            color: AppColors.blue.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Icon(icon, size: 18, color: AppColors.blue),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text(
-            text,
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return Row(
+//       children: [
+//         Container(
+//           padding: const EdgeInsets.all(6),
+//           decoration: BoxDecoration(
+//             color: AppColors.blue.withValues(alpha: 0.1),
+//             borderRadius: BorderRadius.circular(8),
+//           ),
+//           child: Icon(icon, size: 18, color: AppColors.blue),
+//         ),
+//         const SizedBox(width: 12),
+//         Expanded(
+//           child: Text(
+//             text,
+//             style: const TextStyle(
+//               color: AppColors.textPrimary,
+//               fontSize: 13,
+//               fontWeight: FontWeight.w600,
+//             ),
+//           ),
+//         ),
+//       ],
+//     );
+//   }
+// }

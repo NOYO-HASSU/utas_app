@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+import '../core/constants/app_sizes.dart';
 
 class PrimaryButton extends StatelessWidget {
   final String label;
@@ -26,7 +26,9 @@ class PrimaryButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: background,
           elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSizes.radiusMd),
+          ),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
